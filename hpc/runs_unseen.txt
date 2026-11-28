@@ -1,0 +1,171 @@
+# The training runs of this project: the eight arms (FedAvg with anchored, masked, absent-as-negative and FedMLP;
+# FedProx and SCAFFOLD with anchored and masked) on all six sources and with each source left out in turn, seeds 0 to 2.
+# 200 rounds, submitted with --constraint=a40. Each line is "<name> <arguments of fedskew.train_pn2021>".
+pn_fedavg_anchored_r200_a40_s0 --algo fedavg --labels anchored --rounds 200 --seed 0
+pn_fedavg_anchored_r200_a40_s1 --algo fedavg --labels anchored --rounds 200 --seed 1
+pn_fedavg_anchored_r200_a40_s2 --algo fedavg --labels anchored --rounds 200 --seed 2
+pn_fedavg_fedmlp_r200_a40_s0 --algo fedavg --labels fedmlp --rounds 200 --seed 0
+pn_fedavg_fedmlp_r200_a40_s1 --algo fedavg --labels fedmlp --rounds 200 --seed 1
+pn_fedavg_fedmlp_r200_a40_s2 --algo fedavg --labels fedmlp --rounds 200 --seed 2
+pn_fedavg_masked_r200_a40_s0 --algo fedavg --labels masked --rounds 200 --seed 0
+pn_fedavg_masked_r200_a40_s1 --algo fedavg --labels masked --rounds 200 --seed 1
+pn_fedavg_masked_r200_a40_s2 --algo fedavg --labels masked --rounds 200 --seed 2
+pn_fedavg_negative_r200_a40_s0 --algo fedavg --labels negative --rounds 200 --seed 0
+pn_fedavg_negative_r200_a40_s1 --algo fedavg --labels negative --rounds 200 --seed 1
+pn_fedavg_negative_r200_a40_s2 --algo fedavg --labels negative --rounds 200 --seed 2
+pn_fedprox_anchored_r200_a40_s0 --algo fedprox --labels anchored --rounds 200 --seed 0
+pn_fedprox_anchored_r200_a40_s1 --algo fedprox --labels anchored --rounds 200 --seed 1
+pn_fedprox_anchored_r200_a40_s2 --algo fedprox --labels anchored --rounds 200 --seed 2
+pn_fedprox_masked_r200_a40_s0 --algo fedprox --labels masked --rounds 200 --seed 0
+pn_fedprox_masked_r200_a40_s1 --algo fedprox --labels masked --rounds 200 --seed 1
+pn_fedprox_masked_r200_a40_s2 --algo fedprox --labels masked --rounds 200 --seed 2
+pn_scaffold_anchored_r200_a40_s0 --algo scaffold --labels anchored --rounds 200 --seed 0
+pn_scaffold_anchored_r200_a40_s1 --algo scaffold --labels anchored --rounds 200 --seed 1
+pn_scaffold_anchored_r200_a40_s2 --algo scaffold --labels anchored --rounds 200 --seed 2
+pn_scaffold_masked_r200_a40_s0 --algo scaffold --labels masked --rounds 200 --seed 0
+pn_scaffold_masked_r200_a40_s1 --algo scaffold --labels masked --rounds 200 --seed 1
+pn_scaffold_masked_r200_a40_s2 --algo scaffold --labels masked --rounds 200 --seed 2
+pn_fedavg_anchored_ho-chapman_shaoxing_r200_a40_s0 --algo fedavg --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_fedavg_anchored_ho-chapman_shaoxing_r200_a40_s1 --algo fedavg --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_fedavg_anchored_ho-chapman_shaoxing_r200_a40_s2 --algo fedavg --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_fedavg_anchored_ho-cpsc_2018_extra_r200_a40_s0 --algo fedavg --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_fedavg_anchored_ho-cpsc_2018_extra_r200_a40_s1 --algo fedavg --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_fedavg_anchored_ho-cpsc_2018_extra_r200_a40_s2 --algo fedavg --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_fedavg_anchored_ho-cpsc_2018_r200_a40_s0 --algo fedavg --labels anchored --holdout cpsc_2018 --rounds 200 --seed 0
+pn_fedavg_anchored_ho-cpsc_2018_r200_a40_s1 --algo fedavg --labels anchored --holdout cpsc_2018 --rounds 200 --seed 1
+pn_fedavg_anchored_ho-cpsc_2018_r200_a40_s2 --algo fedavg --labels anchored --holdout cpsc_2018 --rounds 200 --seed 2
+pn_fedavg_anchored_ho-georgia_r200_a40_s0 --algo fedavg --labels anchored --holdout georgia --rounds 200 --seed 0
+pn_fedavg_anchored_ho-georgia_r200_a40_s1 --algo fedavg --labels anchored --holdout georgia --rounds 200 --seed 1
+pn_fedavg_anchored_ho-georgia_r200_a40_s2 --algo fedavg --labels anchored --holdout georgia --rounds 200 --seed 2
+pn_fedavg_anchored_ho-ningbo_r200_a40_s0 --algo fedavg --labels anchored --holdout ningbo --rounds 200 --seed 0
+pn_fedavg_anchored_ho-ningbo_r200_a40_s1 --algo fedavg --labels anchored --holdout ningbo --rounds 200 --seed 1
+pn_fedavg_anchored_ho-ningbo_r200_a40_s2 --algo fedavg --labels anchored --holdout ningbo --rounds 200 --seed 2
+pn_fedavg_anchored_ho-ptb-xl_r200_a40_s0 --algo fedavg --labels anchored --holdout ptb-xl --rounds 200 --seed 0
+pn_fedavg_anchored_ho-ptb-xl_r200_a40_s1 --algo fedavg --labels anchored --holdout ptb-xl --rounds 200 --seed 1
+pn_fedavg_anchored_ho-ptb-xl_r200_a40_s2 --algo fedavg --labels anchored --holdout ptb-xl --rounds 200 --seed 2
+pn_fedavg_fedmlp_ho-chapman_shaoxing_r200_a40_s0 --algo fedavg --labels fedmlp --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_fedavg_fedmlp_ho-chapman_shaoxing_r200_a40_s1 --algo fedavg --labels fedmlp --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_fedavg_fedmlp_ho-chapman_shaoxing_r200_a40_s2 --algo fedavg --labels fedmlp --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_fedavg_fedmlp_ho-cpsc_2018_extra_r200_a40_s0 --algo fedavg --labels fedmlp --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_fedavg_fedmlp_ho-cpsc_2018_extra_r200_a40_s1 --algo fedavg --labels fedmlp --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_fedavg_fedmlp_ho-cpsc_2018_extra_r200_a40_s2 --algo fedavg --labels fedmlp --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_fedavg_fedmlp_ho-cpsc_2018_r200_a40_s0 --algo fedavg --labels fedmlp --holdout cpsc_2018 --rounds 200 --seed 0
+pn_fedavg_fedmlp_ho-cpsc_2018_r200_a40_s1 --algo fedavg --labels fedmlp --holdout cpsc_2018 --rounds 200 --seed 1
+pn_fedavg_fedmlp_ho-cpsc_2018_r200_a40_s2 --algo fedavg --labels fedmlp --holdout cpsc_2018 --rounds 200 --seed 2
+pn_fedavg_fedmlp_ho-georgia_r200_a40_s0 --algo fedavg --labels fedmlp --holdout georgia --rounds 200 --seed 0
+pn_fedavg_fedmlp_ho-georgia_r200_a40_s1 --algo fedavg --labels fedmlp --holdout georgia --rounds 200 --seed 1
+pn_fedavg_fedmlp_ho-georgia_r200_a40_s2 --algo fedavg --labels fedmlp --holdout georgia --rounds 200 --seed 2
+pn_fedavg_fedmlp_ho-ningbo_r200_a40_s0 --algo fedavg --labels fedmlp --holdout ningbo --rounds 200 --seed 0
+pn_fedavg_fedmlp_ho-ningbo_r200_a40_s1 --algo fedavg --labels fedmlp --holdout ningbo --rounds 200 --seed 1
+pn_fedavg_fedmlp_ho-ningbo_r200_a40_s2 --algo fedavg --labels fedmlp --holdout ningbo --rounds 200 --seed 2
+pn_fedavg_fedmlp_ho-ptb-xl_r200_a40_s0 --algo fedavg --labels fedmlp --holdout ptb-xl --rounds 200 --seed 0
+pn_fedavg_fedmlp_ho-ptb-xl_r200_a40_s1 --algo fedavg --labels fedmlp --holdout ptb-xl --rounds 200 --seed 1
+pn_fedavg_fedmlp_ho-ptb-xl_r200_a40_s2 --algo fedavg --labels fedmlp --holdout ptb-xl --rounds 200 --seed 2
+pn_fedavg_masked_ho-chapman_shaoxing_r200_a40_s0 --algo fedavg --labels masked --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_fedavg_masked_ho-chapman_shaoxing_r200_a40_s1 --algo fedavg --labels masked --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_fedavg_masked_ho-chapman_shaoxing_r200_a40_s2 --algo fedavg --labels masked --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_fedavg_masked_ho-cpsc_2018_extra_r200_a40_s0 --algo fedavg --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_fedavg_masked_ho-cpsc_2018_extra_r200_a40_s1 --algo fedavg --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_fedavg_masked_ho-cpsc_2018_extra_r200_a40_s2 --algo fedavg --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_fedavg_masked_ho-cpsc_2018_r200_a40_s0 --algo fedavg --labels masked --holdout cpsc_2018 --rounds 200 --seed 0
+pn_fedavg_masked_ho-cpsc_2018_r200_a40_s1 --algo fedavg --labels masked --holdout cpsc_2018 --rounds 200 --seed 1
+pn_fedavg_masked_ho-cpsc_2018_r200_a40_s2 --algo fedavg --labels masked --holdout cpsc_2018 --rounds 200 --seed 2
+pn_fedavg_masked_ho-georgia_r200_a40_s0 --algo fedavg --labels masked --holdout georgia --rounds 200 --seed 0
+pn_fedavg_masked_ho-georgia_r200_a40_s1 --algo fedavg --labels masked --holdout georgia --rounds 200 --seed 1
+pn_fedavg_masked_ho-georgia_r200_a40_s2 --algo fedavg --labels masked --holdout georgia --rounds 200 --seed 2
+pn_fedavg_masked_ho-ningbo_r200_a40_s0 --algo fedavg --labels masked --holdout ningbo --rounds 200 --seed 0
+pn_fedavg_masked_ho-ningbo_r200_a40_s1 --algo fedavg --labels masked --holdout ningbo --rounds 200 --seed 1
+pn_fedavg_masked_ho-ningbo_r200_a40_s2 --algo fedavg --labels masked --holdout ningbo --rounds 200 --seed 2
+pn_fedavg_masked_ho-ptb-xl_r200_a40_s0 --algo fedavg --labels masked --holdout ptb-xl --rounds 200 --seed 0
+pn_fedavg_masked_ho-ptb-xl_r200_a40_s1 --algo fedavg --labels masked --holdout ptb-xl --rounds 200 --seed 1
+pn_fedavg_masked_ho-ptb-xl_r200_a40_s2 --algo fedavg --labels masked --holdout ptb-xl --rounds 200 --seed 2
+pn_fedavg_negative_ho-chapman_shaoxing_r200_a40_s0 --algo fedavg --labels negative --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_fedavg_negative_ho-chapman_shaoxing_r200_a40_s1 --algo fedavg --labels negative --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_fedavg_negative_ho-chapman_shaoxing_r200_a40_s2 --algo fedavg --labels negative --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_fedavg_negative_ho-cpsc_2018_extra_r200_a40_s0 --algo fedavg --labels negative --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_fedavg_negative_ho-cpsc_2018_extra_r200_a40_s1 --algo fedavg --labels negative --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_fedavg_negative_ho-cpsc_2018_extra_r200_a40_s2 --algo fedavg --labels negative --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_fedavg_negative_ho-cpsc_2018_r200_a40_s0 --algo fedavg --labels negative --holdout cpsc_2018 --rounds 200 --seed 0
+pn_fedavg_negative_ho-cpsc_2018_r200_a40_s1 --algo fedavg --labels negative --holdout cpsc_2018 --rounds 200 --seed 1
+pn_fedavg_negative_ho-cpsc_2018_r200_a40_s2 --algo fedavg --labels negative --holdout cpsc_2018 --rounds 200 --seed 2
+pn_fedavg_negative_ho-georgia_r200_a40_s0 --algo fedavg --labels negative --holdout georgia --rounds 200 --seed 0
+pn_fedavg_negative_ho-georgia_r200_a40_s1 --algo fedavg --labels negative --holdout georgia --rounds 200 --seed 1
+pn_fedavg_negative_ho-georgia_r200_a40_s2 --algo fedavg --labels negative --holdout georgia --rounds 200 --seed 2
+pn_fedavg_negative_ho-ningbo_r200_a40_s0 --algo fedavg --labels negative --holdout ningbo --rounds 200 --seed 0
+pn_fedavg_negative_ho-ningbo_r200_a40_s1 --algo fedavg --labels negative --holdout ningbo --rounds 200 --seed 1
+pn_fedavg_negative_ho-ningbo_r200_a40_s2 --algo fedavg --labels negative --holdout ningbo --rounds 200 --seed 2
+pn_fedavg_negative_ho-ptb-xl_r200_a40_s0 --algo fedavg --labels negative --holdout ptb-xl --rounds 200 --seed 0
+pn_fedavg_negative_ho-ptb-xl_r200_a40_s1 --algo fedavg --labels negative --holdout ptb-xl --rounds 200 --seed 1
+pn_fedavg_negative_ho-ptb-xl_r200_a40_s2 --algo fedavg --labels negative --holdout ptb-xl --rounds 200 --seed 2
+pn_fedprox_anchored_ho-chapman_shaoxing_r200_a40_s0 --algo fedprox --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_fedprox_anchored_ho-chapman_shaoxing_r200_a40_s1 --algo fedprox --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_fedprox_anchored_ho-chapman_shaoxing_r200_a40_s2 --algo fedprox --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_fedprox_anchored_ho-cpsc_2018_extra_r200_a40_s0 --algo fedprox --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_fedprox_anchored_ho-cpsc_2018_extra_r200_a40_s1 --algo fedprox --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_fedprox_anchored_ho-cpsc_2018_extra_r200_a40_s2 --algo fedprox --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_fedprox_anchored_ho-cpsc_2018_r200_a40_s0 --algo fedprox --labels anchored --holdout cpsc_2018 --rounds 200 --seed 0
+pn_fedprox_anchored_ho-cpsc_2018_r200_a40_s1 --algo fedprox --labels anchored --holdout cpsc_2018 --rounds 200 --seed 1
+pn_fedprox_anchored_ho-cpsc_2018_r200_a40_s2 --algo fedprox --labels anchored --holdout cpsc_2018 --rounds 200 --seed 2
+pn_fedprox_anchored_ho-georgia_r200_a40_s0 --algo fedprox --labels anchored --holdout georgia --rounds 200 --seed 0
+pn_fedprox_anchored_ho-georgia_r200_a40_s1 --algo fedprox --labels anchored --holdout georgia --rounds 200 --seed 1
+pn_fedprox_anchored_ho-georgia_r200_a40_s2 --algo fedprox --labels anchored --holdout georgia --rounds 200 --seed 2
+pn_fedprox_anchored_ho-ningbo_r200_a40_s0 --algo fedprox --labels anchored --holdout ningbo --rounds 200 --seed 0
+pn_fedprox_anchored_ho-ningbo_r200_a40_s1 --algo fedprox --labels anchored --holdout ningbo --rounds 200 --seed 1
+pn_fedprox_anchored_ho-ningbo_r200_a40_s2 --algo fedprox --labels anchored --holdout ningbo --rounds 200 --seed 2
+pn_fedprox_anchored_ho-ptb-xl_r200_a40_s0 --algo fedprox --labels anchored --holdout ptb-xl --rounds 200 --seed 0
+pn_fedprox_anchored_ho-ptb-xl_r200_a40_s1 --algo fedprox --labels anchored --holdout ptb-xl --rounds 200 --seed 1
+pn_fedprox_anchored_ho-ptb-xl_r200_a40_s2 --algo fedprox --labels anchored --holdout ptb-xl --rounds 200 --seed 2
+pn_fedprox_masked_ho-chapman_shaoxing_r200_a40_s0 --algo fedprox --labels masked --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_fedprox_masked_ho-chapman_shaoxing_r200_a40_s1 --algo fedprox --labels masked --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_fedprox_masked_ho-chapman_shaoxing_r200_a40_s2 --algo fedprox --labels masked --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_fedprox_masked_ho-cpsc_2018_extra_r200_a40_s0 --algo fedprox --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_fedprox_masked_ho-cpsc_2018_extra_r200_a40_s1 --algo fedprox --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_fedprox_masked_ho-cpsc_2018_extra_r200_a40_s2 --algo fedprox --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_fedprox_masked_ho-cpsc_2018_r200_a40_s0 --algo fedprox --labels masked --holdout cpsc_2018 --rounds 200 --seed 0
+pn_fedprox_masked_ho-cpsc_2018_r200_a40_s1 --algo fedprox --labels masked --holdout cpsc_2018 --rounds 200 --seed 1
+pn_fedprox_masked_ho-cpsc_2018_r200_a40_s2 --algo fedprox --labels masked --holdout cpsc_2018 --rounds 200 --seed 2
+pn_fedprox_masked_ho-georgia_r200_a40_s0 --algo fedprox --labels masked --holdout georgia --rounds 200 --seed 0
+pn_fedprox_masked_ho-georgia_r200_a40_s1 --algo fedprox --labels masked --holdout georgia --rounds 200 --seed 1
+pn_fedprox_masked_ho-georgia_r200_a40_s2 --algo fedprox --labels masked --holdout georgia --rounds 200 --seed 2
+pn_fedprox_masked_ho-ningbo_r200_a40_s0 --algo fedprox --labels masked --holdout ningbo --rounds 200 --seed 0
+pn_fedprox_masked_ho-ningbo_r200_a40_s1 --algo fedprox --labels masked --holdout ningbo --rounds 200 --seed 1
+pn_fedprox_masked_ho-ningbo_r200_a40_s2 --algo fedprox --labels masked --holdout ningbo --rounds 200 --seed 2
+pn_fedprox_masked_ho-ptb-xl_r200_a40_s0 --algo fedprox --labels masked --holdout ptb-xl --rounds 200 --seed 0
+pn_fedprox_masked_ho-ptb-xl_r200_a40_s1 --algo fedprox --labels masked --holdout ptb-xl --rounds 200 --seed 1
+pn_fedprox_masked_ho-ptb-xl_r200_a40_s2 --algo fedprox --labels masked --holdout ptb-xl --rounds 200 --seed 2
+pn_scaffold_anchored_ho-chapman_shaoxing_r200_a40_s0 --algo scaffold --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_scaffold_anchored_ho-chapman_shaoxing_r200_a40_s1 --algo scaffold --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_scaffold_anchored_ho-chapman_shaoxing_r200_a40_s2 --algo scaffold --labels anchored --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_scaffold_anchored_ho-cpsc_2018_extra_r200_a40_s0 --algo scaffold --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_scaffold_anchored_ho-cpsc_2018_extra_r200_a40_s1 --algo scaffold --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_scaffold_anchored_ho-cpsc_2018_extra_r200_a40_s2 --algo scaffold --labels anchored --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_scaffold_anchored_ho-cpsc_2018_r200_a40_s0 --algo scaffold --labels anchored --holdout cpsc_2018 --rounds 200 --seed 0
+pn_scaffold_anchored_ho-cpsc_2018_r200_a40_s1 --algo scaffold --labels anchored --holdout cpsc_2018 --rounds 200 --seed 1
+pn_scaffold_anchored_ho-cpsc_2018_r200_a40_s2 --algo scaffold --labels anchored --holdout cpsc_2018 --rounds 200 --seed 2
+pn_scaffold_anchored_ho-georgia_r200_a40_s0 --algo scaffold --labels anchored --holdout georgia --rounds 200 --seed 0
+pn_scaffold_anchored_ho-georgia_r200_a40_s1 --algo scaffold --labels anchored --holdout georgia --rounds 200 --seed 1
+pn_scaffold_anchored_ho-georgia_r200_a40_s2 --algo scaffold --labels anchored --holdout georgia --rounds 200 --seed 2
+pn_scaffold_anchored_ho-ningbo_r200_a40_s0 --algo scaffold --labels anchored --holdout ningbo --rounds 200 --seed 0
+pn_scaffold_anchored_ho-ningbo_r200_a40_s1 --algo scaffold --labels anchored --holdout ningbo --rounds 200 --seed 1
+pn_scaffold_anchored_ho-ningbo_r200_a40_s2 --algo scaffold --labels anchored --holdout ningbo --rounds 200 --seed 2
+pn_scaffold_anchored_ho-ptb-xl_r200_a40_s0 --algo scaffold --labels anchored --holdout ptb-xl --rounds 200 --seed 0
+pn_scaffold_anchored_ho-ptb-xl_r200_a40_s1 --algo scaffold --labels anchored --holdout ptb-xl --rounds 200 --seed 1
+pn_scaffold_anchored_ho-ptb-xl_r200_a40_s2 --algo scaffold --labels anchored --holdout ptb-xl --rounds 200 --seed 2
+pn_scaffold_masked_ho-chapman_shaoxing_r200_a40_s0 --algo scaffold --labels masked --holdout chapman_shaoxing --rounds 200 --seed 0
+pn_scaffold_masked_ho-chapman_shaoxing_r200_a40_s1 --algo scaffold --labels masked --holdout chapman_shaoxing --rounds 200 --seed 1
+pn_scaffold_masked_ho-chapman_shaoxing_r200_a40_s2 --algo scaffold --labels masked --holdout chapman_shaoxing --rounds 200 --seed 2
+pn_scaffold_masked_ho-cpsc_2018_extra_r200_a40_s0 --algo scaffold --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 0
+pn_scaffold_masked_ho-cpsc_2018_extra_r200_a40_s1 --algo scaffold --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 1
+pn_scaffold_masked_ho-cpsc_2018_extra_r200_a40_s2 --algo scaffold --labels masked --holdout cpsc_2018_extra --rounds 200 --seed 2
+pn_scaffold_masked_ho-cpsc_2018_r200_a40_s0 --algo scaffold --labels masked --holdout cpsc_2018 --rounds 200 --seed 0
+pn_scaffold_masked_ho-cpsc_2018_r200_a40_s1 --algo scaffold --labels masked --holdout cpsc_2018 --rounds 200 --seed 1
+pn_scaffold_masked_ho-cpsc_2018_r200_a40_s2 --algo scaffold --labels masked --holdout cpsc_2018 --rounds 200 --seed 2
+pn_scaffold_masked_ho-georgia_r200_a40_s0 --algo scaffold --labels masked --holdout georgia --rounds 200 --seed 0
+pn_scaffold_masked_ho-georgia_r200_a40_s1 --algo scaffold --labels masked --holdout georgia --rounds 200 --seed 1
+pn_scaffold_masked_ho-georgia_r200_a40_s2 --algo scaffold --labels masked --holdout georgia --rounds 200 --seed 2
+pn_scaffold_masked_ho-ningbo_r200_a40_s0 --algo scaffold --labels masked --holdout ningbo --rounds 200 --seed 0
+pn_scaffold_masked_ho-ningbo_r200_a40_s1 --algo scaffold --labels masked --holdout ningbo --rounds 200 --seed 1
+pn_scaffold_masked_ho-ningbo_r200_a40_s2 --algo scaffold --labels masked --holdout ningbo --rounds 200 --seed 2
+pn_scaffold_masked_ho-ptb-xl_r200_a40_s0 --algo scaffold --labels masked --holdout ptb-xl --rounds 200 --seed 0
+pn_scaffold_masked_ho-ptb-xl_r200_a40_s1 --algo scaffold --labels masked --holdout ptb-xl --rounds 200 --seed 1
+pn_scaffold_masked_ho-ptb-xl_r200_a40_s2 --algo scaffold --labels masked --holdout ptb-xl --rounds 200 --seed 2
