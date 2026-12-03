@@ -14,7 +14,7 @@ source "$PROJ/code/hpc/env_stage.sh"
 source "$PROJ/code/hpc/scratch.sh"
 cd "$PROJ"
 # label_meaning and label_physiology read a sample of the cache, from node-local scratch.
-CACHE="${FLPART_CACHE:-$HOME/data/fl-partitioning-cache}"
+CACHE="${FLPART_CACHE:-$HOME/data/fed-ecg-unseen-hospital-cache}"
 mkdir -p "$SCRATCH/cache"; cp "$CACHE/pn2021_signals.npy" "$CACHE/pn2021_meta.npz" "$SCRATCH/cache/"
 $PY -u code/analysis/unseen_no_labels.py > results/unseen_no_labels.txt
 $PY -u code/analysis/unseen_loss.py

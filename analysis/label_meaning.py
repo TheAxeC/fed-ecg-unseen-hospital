@@ -16,7 +16,7 @@ import numpy as np
 from scipy.signal import butter, filtfilt, find_peaks
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = Path(os.environ.get("FLPART_CACHE", Path.home() / "data" / "fl-partitioning-cache"))
+CACHE = Path(os.environ.get("FLPART_CACHE", Path.home() / "data" / "fed-ecg-unseen-hospital-cache"))
 FS, LEAD, SAMPLE, IRREGULAR = 100, 1, 300, 0.12
 
 

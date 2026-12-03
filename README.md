@@ -18,7 +18,7 @@ Code for scoring federated ECG models at a hospital that took no part in trainin
 ## Data
 
 - PhysioNet/CinC Challenge 2021 training set 1.0.3, open: `bash fetch_data.sh` fetches it to `~/data/physionet-challenge-2021` (or `PN2021_DIR`) and checks every file against PhysioNet's SHA256SUMS.txt, with the challenge's label tables in `evaluation-2021/` and the PTB-XL 1.0.1 `ptbxl_database.csv` in `ptbxl-1.0.1/`.
-- The cache (`pn2021_signals.npy` and `pn2021_meta.npz`) is built by `python3 -m fedskew.physionet2021` into `~/data/fl-partitioning-cache` (or `FLPART_CACHE`); `run_all.sh` builds it as its first job, and `analysis/label_meaning.py` and `analysis/label_physiology.py` read a sample of it.
+- The cache (`pn2021_signals.npy` and `pn2021_meta.npz`) is built by `python3 -m fedskew.physionet2021` into `~/data/fed-ecg-unseen-hospital-cache` (or `FLPART_CACHE`), a folder used by this code only; `run_all.sh` builds it as its first job, and `analysis/label_meaning.py` and `analysis/label_physiology.py` read a sample of it.
 
 ## Run
 
@@ -28,7 +28,7 @@ From the project folder on the cluster login node, with this folder as `code/`:
 bash code/run_all.sh
 ```
 
-It checks the env tarball and the raw set and submits, as SLURM jobs in dependency order, the cache (`hpc/cache_pn.slurm`), the 168 training runs of `hpc/runs_unseen.txt` (24 runs on all six sources, then 144 with one source left out) on A40 GPUs (72.0 GPU-h by the runs' own timings, `hpc/train.slurm`), then the four analysis scripts (`hpc/tables.slurm`).
+It checks the env tarball and the raw set and submits 3 SLURM jobs in dependency order: the cache (`hpc/cache_pn.slurm`), one training array of 4 tasks on A40 GPUs (`hpc/train.slurm`) that runs the 168 training runs of `hpc/runs_unseen.txt` (24 runs on all six sources, then 144 with one source left out), 42 per task in the list's order, with a 30 h limit per task (72.0 GPU-h by the runs' own timings, 19.85 h for the heaviest task), then the four analysis scripts (`hpc/tables.slurm`). Every run trains, whatever `SKIP_DONE` or `DRY_RUN` the calling shell holds. A run that fails does not stop its task: the task goes on with the next run, then names the failed runs and exits 1, so the analysis job does not start. `hpc/train.slurm` also takes several run lists separated by commas in `RUNS`, skips the runs whose `result.json` exists with `SKIP_DONE=1` (for a resubmission), prints the runs a task selects without training with `DRY_RUN=1`, and runs without the env stage and the GPU check with `NO_STAGE=1` (for the local test only); `bash hpc/test-repro-layout.sh` checks the selection, the failure handling and the jobs `run_all.sh` submits, with stand-ins for the trainer and `sbatch`.
 
 The analysis needs no GPU and reads `results/runs/` and the cache:
 

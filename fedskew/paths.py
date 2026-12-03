@@ -8,6 +8,6 @@ def _env_path(var, default):
 
 
 PN2021_DIR = _env_path("PN2021_DIR", "~/data/physionet-challenge-2021")
-CACHE_DIR = _env_path("FLPART_CACHE", "~/data/fl-partitioning-cache")
+CACHE_DIR = _env_path("FLPART_CACHE", "~/data/fed-ecg-unseen-hospital-cache")
 PROJECT_DIR = Path(__file__).resolve().parents[2]
 RESULTS_DIR = PROJECT_DIR / "results"

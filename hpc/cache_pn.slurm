@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the PhysioNet 2021 cache from the raw recordings into $FLPART_CACHE (default ~/data/fl-partitioning-cache)
+# Build the PhysioNet 2021 cache from the raw recordings into $FLPART_CACHE (default ~/data/fed-ecg-unseen-hospital-cache)
 # and write results/data/pn2021_summary.json. Submit from ~/projects/fed-ecg-unseen-hospital:
 #   sbatch code/hpc/cache_pn.slurm
 #SBATCH --job-name=unseen-cache-pn
@@ -19,6 +19,6 @@ SRC="${PN2021_DIR:-$HOME/data/physionet-challenge-2021}"
 mkdir -p "$SCRATCH/pn2021" "$SCRATCH/cache" results/data
 tar -C "$SRC" -cf - training evaluation-2021 ptbxl-1.0.1 | tar -C "$SCRATCH/pn2021" -xf -
 PN2021_DIR="$SCRATCH/pn2021" FLPART_CACHE="$SCRATCH/cache" $PY -u -m fedskew.physionet2021
-OUT="${FLPART_CACHE:-$HOME/data/fl-partitioning-cache}"
+OUT="${FLPART_CACHE:-$HOME/data/fed-ecg-unseen-hospital-cache}"
 mkdir -p "$OUT"
 cp "$SCRATCH"/cache/pn2021_signals.npy "$SCRATCH"/cache/pn2021_meta.npz "$OUT/"

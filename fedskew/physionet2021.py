@@ -7,7 +7,7 @@ the source of every recording, so the sources can be used as natural clients, an
 known: PTB-XL recordings carry the patient id of the PTB-XL 1.0.1 table (fetched by fetch_data.sh); every other recording is its own patient id, since the
 challenge headers carry none.
 
-    python -m fedskew.physionet2021     # writes $FLPART_CACHE/pn2021_{signals.npy,meta.npz}
+    python -m fedskew.physionet2021     # writes $FLPART_CACHE (default ~/data/fed-ecg-unseen-hospital-cache)/pn2021_{signals.npy,meta.npz}
 """
 import csv
 import json

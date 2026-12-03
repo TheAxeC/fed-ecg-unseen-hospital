@@ -17,7 +17,7 @@ import numpy as np
 from scipy.signal import butter, filtfilt, find_peaks
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = Path(os.environ.get("FLPART_CACHE", Path.home() / "data" / "fl-partitioning-cache"))
+CACHE = Path(os.environ.get("FLPART_CACHE", Path.home() / "data" / "fed-ecg-unseen-hospital-cache"))
 FS, SAMPLE = 100, 3000
 SOURCES = ["cpsc_2018", "cpsc_2018_extra", "ptb-xl", "georgia", "chapman_shaoxing", "ningbo"]
 B, A = butter(2, [5 / (FS / 2), 20 / (FS / 2)], "band")
