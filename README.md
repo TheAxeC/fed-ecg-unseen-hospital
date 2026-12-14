@@ -11,9 +11,9 @@ Code for scoring federated ECG models at a hospital that took no part in trainin
 
 ## Requirements
 
-- Python 3 with torch (the default PyPI CUDA build; the version is not pinned in `hpc/env_build.sh`), numpy >= 1.24 and < 3, scipy >= 1.10, wfdb >= 4.1 and pytest.
-- One GPU per training run; the reported runs used NVIDIA A40 GPUs, and a seed reproduces only on one GPU type. A run took 16 to 48 minutes (the runs' own timings).
-- On the UTwente cluster the env is built once on the login node with `bash -l hpc/env_build.sh` and unpacked per job by `hpc/env_stage.sh`.
+- Python 3.12.3 with the exact packages of `hpc/requirements-lock.txt`, among them torch 2.15.0 (the default PyPI CUDA build), numpy 2.5.5, scipy 1.18.1, wfdb 4.3.1 and pytest 9.2.0.
+- One GPU per training run; the reported runs used NVIDIA A40 GPUs; a seed gives the same numbers again only on the GPU type it first ran on, so every run is pinned to A40 (`GPU_CONSTRAINT`, default `a40`) and the runs of one seed in different arms form a valid pair. A run took 16 to 48 minutes (the runs' own timings).
+- The env is built once on the cluster login node with `bash -l hpc/env_build.sh`: it carries its own CPython 3.12.3 (`hpc/python.sh`) and installs `hpc/requirements-lock.txt` with no other resolution; `hpc/env_stage.sh` unpacks it per job and runs that Python.
 
 ## Data
 
@@ -39,6 +39,24 @@ python3 code/analysis/label_meaning.py
 python3 code/analysis/label_physiology.py
 ```
 
+### Running on another cluster
+
+`run_all.sh` reads its cluster settings from environment variables, each with the University of Twente value as its default (`hpc/cluster.sh`), and stops before it submits anything when one of them does not exist on the cluster it runs on:
+
+| Variable | Default | What it sets |
+| --- | --- | --- |
+| `GPU_PARTITION` | `main-gpu` | partition of the GPU jobs |
+| `GPU_GRES` | `gpu:1` | GPU request of each GPU job; empty: the `--gres` line of each job script |
+| `GPU_CONSTRAINT` | `a40` | node feature of the GPU jobs (the GPU model); empty: any node |
+| `GPU_EXCLUDE` | `ctit088` | nodes the GPU jobs avoid; empty: none |
+| `CPU_PARTITION` | `main-gpu` | partition of the jobs that use no GPU; empty: the `--partition` line of each job script |
+| `SLURM_QOS` | empty | quality of service of every job; empty: the cluster default |
+| `SCRATCH_ROOT` | `/local` | node-local disk the jobs stage the environment and work on |
+| `ENV_PYTHON` | `/usr/bin/python3` | the Python that builds the packed environment and runs it on the nodes |
+
+For example: `GPU_PARTITION=gpu GPU_EXCLUDE= CPU_PARTITION=cpu SCRATCH_ROOT=/scratch bash code/run_all.sh`. `ENV_PYTHON` must be the same minor version on the login node, where the environment is built, and on the compute nodes; a job stops on a node where it is not. The reported runs used A40 GPUs; on another GPU model each seed gives different numbers, which are compared with the reported seed intervals.
+
+
 ## What each result comes from
 
 - `results/runs/<run>/result.json` and `scores.npz`: `fedskew/train_pn2021.py`, one line of `hpc/runs_unseen.txt`.
@@ -60,7 +78,7 @@ python3 code/analysis/label_physiology.py
 - `fedskew/partial_labels.py`: FedMLP and the anchored annotation model, the label handlings `fedmlp` and `anchored` of `--labels` (negative and masked are in `fedskew/train_pn2021.py`).
 - `fedskew/metrics.py`: AUROC and AUPRC.
 - `analysis/`: the four analysis scripts above.
-- `hpc/`: env build and staging, node-local scratch, the cache job, the training array with its run list, the analysis job.
+- `hpc/`: the cluster settings (`cluster.sh`), env build and staging, node-local scratch, the cache job, the training array with its run list, the analysis job.
 - `tests/`: the merge of equivalent SNOMED-CT codes, the patient split and the label handlings (`python3 -m pytest -q tests`).
 
 ## License and citation

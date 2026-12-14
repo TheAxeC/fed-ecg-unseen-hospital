@@ -89,10 +89,12 @@ tasks "$PROJ" 0 3 RUNS=unseen PER_TASK=42 > "$TMP/c6"
 # prints a job id. It must submit exactly 3 jobs: the cache, one array of 4 tasks with 42 runs each, the tables.
 # It runs with SKIP_DONE=1, DRY_RUN=1 and NO_STAGE=1 in its environment: the training array must still get 0 for each.
 RA="$TMP/ra"; mkdir -p "$RA/code/hpc" "$TMP/bin" "$TMP/pn/training/ningbo" "$TMP/pn/evaluation-2021" "$TMP/pn/ptbxl-1.0.1"
-cp "$PROJ/code/run_all.sh" "$RA/code/"
+cp "$PROJ/code/run_all.sh" "$RA/code/"; cp "$PROJ/code/hpc/cluster.sh" "$RA/code/hpc/"
 touch "$TMP/env.tgz" "$TMP/pn/evaluation-2021/weights.csv" "$TMP/pn/ptbxl-1.0.1/ptbxl_database.csv"
 cat > "$TMP/bin/sbatch" <<'EOF'
 #!/bin/bash
+# The settings check of cluster.sh (sbatch --test-only) passes and is not a submission.
+case " $* " in *" --test-only "*) exit 0 ;; esac
 echo "RUNS=${RUNS:-} PER_TASK=${PER_TASK:-} SKIP_DONE=${SKIP_DONE:-} DRY_RUN=${DRY_RUN:-} NO_STAGE=${NO_STAGE:-} $*" >> "$SBATCH_LOG"
 echo $((1000 + $(wc -l < "$SBATCH_LOG")))
 EOF
@@ -103,11 +105,11 @@ run_all() { cp "$1" "$RA/code/hpc/runs_unseen.txt"; rm -f "$TMP/sbatch.log"
     SKIP_DONE=1 DRY_RUN=1 NO_STAGE=1 env -u RUNS -u PER_TASK bash "$RA/code/run_all.sh" > "$TMP/ra.out" 2>&1; }
 run_all "$LIST"; RC=$?
 L1=$(sed -n 1p "$TMP/sbatch.log" 2>/dev/null); L2=$(sed -n 2p "$TMP/sbatch.log" 2>/dev/null); L3=$(sed -n 3p "$TMP/sbatch.log" 2>/dev/null)
-if [ "$RC" = 0 ] && [ "$(wc -l < "$TMP/sbatch.log" | tr -d ' ')" = 3 ] && [[ "$L1" == *code/hpc/cache_pn.slurm ]] \
+if [ "$RC" = 0 ] && [ "$(wc -l < "$TMP/sbatch.log" | tr -d ' ')" = 3 ] && [[ "$L1" == *"--partition=main-gpu code/hpc/cache_pn.slurm" ]] \
    && [[ "$L2" == "RUNS=unseen PER_TASK=42 SKIP_DONE=0 DRY_RUN=0 NO_STAGE=0 "* ]] && [[ "$L2" == *"--array=0-3 "* ]] \
    && [[ "$L2" == *"--dependency=afterok:1001 "* ]] && [[ "$L2" == *"--time=30:00:00 "* ]] \
-   && [[ "$L2" == *"--constraint=a40 "* ]] && [[ "$L2" == *code/hpc/train.slurm ]] \
-   && [[ "$L3" == *"--dependency=afterok:1002 code/hpc/tables.slurm" ]]; then
+   && [[ "$L2" == *"--partition=main-gpu --gres=gpu:1 --constraint=a40 --exclude=ctit088 "* ]] && [[ "$L2" == *code/hpc/train.slurm ]] \
+   && [[ "$L3" == *"--partition=main-gpu --dependency=afterok:1002 code/hpc/tables.slurm" ]]; then
   pass "run_all.sh with SKIP_DONE=1 DRY_RUN=1 NO_STAGE=1 in its shell: 3 jobs: cache; training array 0-3 with RUNS=unseen PER_TASK=42 SKIP_DONE=0 DRY_RUN=0 NO_STAGE=0 --time=30:00:00 after the cache; tables after the array"
 else fail "run_all.sh submissions (exit $RC):"; cat "$TMP/sbatch.log" 2>/dev/null; cat "$TMP/ra.out"; fi
 sed 's/^/  run_all.sh: /' "$TMP/ra.out"

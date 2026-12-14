@@ -5,13 +5,13 @@
 # (0-based). TRAINER is the trainer: a module (default fedskew.train_pn2021) or a script path ending in .py
 # relative to the project folder. RESULTS is the folder under the project folder that each run is copied into
 # (default results/runs): a run writes $RESULTS/<name>/result.json and scores.npz (the validation and test
-# probabilities). Submit from ~/projects/fed-ecg-unseen-hospital:
-#   RUNS=unseen sbatch --constraint=a40 --array=0-167 code/hpc/train.slurm
-#   RUNS=<run list>.txt TRAINER=<script>.py RESULTS=<folder> sbatch --constraint=a40 --array=0-<lines - 1> \
+# probabilities). Submit from the project folder, with the GPU settings of code/hpc/cluster.sh (source it first):
+#   RUNS=unseen sbatch "${GPU_SBATCH[@]}" --array=0-167 code/hpc/train.slurm
+#   RUNS=<run list>.txt TRAINER=<script>.py RESULTS=<folder> sbatch "${GPU_SBATCH[@]}" --array=0-<lines - 1> \
 #     code/hpc/train.slurm
 # PER_TASK=n makes array task k run lines k*n to k*n+n-1 one after the other, for when the queue's per-user job
 # limit leaves fewer slots than runs; the last task takes the remainder:
-#   PER_TASK=4 RUNS=unseen sbatch --constraint=a40 --array=0-41 --time=08:00:00 code/hpc/train.slurm
+#   PER_TASK=4 RUNS=unseen sbatch "${GPU_SBATCH[@]}" --array=0-41 --time=08:00:00 code/hpc/train.slurm
 # SKIP_DONE=1 skips a run whose $RESULTS/<name>/result.json exists, so a resubmission trains only the missing runs;
 # by default every run trains, so a reproduction regenerates every result. DRY_RUN=1 prints the runs the task
 # selects with the skip decision of each ("run <name>" or "skip <name>") and exits before the env, the cache or a GPU
@@ -25,7 +25,6 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00
-#SBATCH --exclude=ctit088
 #SBATCH --output=logs/%x_%A_%a.out
 set -euo pipefail
 PROJ="${SLURM_SUBMIT_DIR:-$PWD}"
